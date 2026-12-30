@@ -1,0 +1,13 @@
+name: Central Security Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  storage-policy:
+    uses: mdcmoravin/sanddunessecurity/.github/workflows/org-pr-security-gate.yml@main
