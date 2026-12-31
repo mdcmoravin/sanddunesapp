@@ -1,9 +1,6 @@
 targetScope = 'resourceGroup'
 
-@description('Azure region for the storage account.')
 param location string = resourceGroup().location
-
-@description('Globally unique storage account name (lowercase letters and numbers only).')
 param storageAccountName string = 'stsanddunes${uniqueString(resourceGroup().id)}'
 
 resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
@@ -19,7 +16,3 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
     supportsHttpsTrafficOnly: true
   }
 }
-
-output storageAccountId string = storageAccount.id
-output storageAccountName string = storageAccount.name
- 
